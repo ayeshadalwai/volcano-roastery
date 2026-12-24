@@ -48,7 +48,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
 #c1{display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px 7vw}
 #c1 p{margin:0 0 22px;color:var(--ink);font-size:20px}
 #play{position:absolute;z-index:2;inset-inline-end:calc(var(--pad) - 12px);bottom:clamp(30px,5vw,70px);width:44px;height:44px}
-#play[hidden]{display:none}#play svg{display:block;margin:auto}
+#play svg{display:block;margin:auto}
 .still #play{bottom:auto;top:calc(100svh - 76px)}
 
 #order{display:grid;align-items:center;grid-template-columns:1fr 1fr;padding:72px var(--pad)}
@@ -99,7 +99,7 @@ output{min-height:72px;padding-top:10px}
 <main id="top">
 <section id="film">
 <div id="stage">
-<div id="pic"><picture><source media="(max-aspect-ratio:3/4)" srcset="tall.webp"><img id="poster" src="wide.webp" alt="Roasted coffee beans in the cooling tray" fetchpriority="high"></picture>
+<div id="pic"><picture><source media="(max-aspect-ratio:3/4)" srcset="tall.webp"><img id="poster" src="wide.webp" alt="A barista pours milk into a white cup of coffee" fetchpriority="high"></picture>
 <video id="v" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
 <div class="scrim" id="s0"></div></div>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -107,7 +107,7 @@ output{min-height:72px;padding-top:10px}
 <div class="cap" id="c1"><h1 data-ar='البداية<br>من الحبّة'>It starts with<br>the beans</h1><div><p data-ar='محمّصة في عُمان، ومعبّأة حبوبًا كاملة.'>Roasted in Oman. Packed whole.</p><a class="btn" href="#order" data-go data-ar='اطلب البن'>Order beans</a></div></div>
 <div class="cap" id="c2" style="opacity:0"><h2 data-ar='نحمّصها'>We roast them</h2></div>
 <div class="cap" id="c3" style="opacity:0"><h2 data-ar='نفحصها'>We check them</h2></div>
-<button hidden id="play" type="button" aria-label="Pause video"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path id="ic" d="M6 3v14M14 3v14"/></svg></button>
+<button id="play" type="button" aria-label="Pause video"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path id="ic" d="M6 3v14M14 3v14"/></svg></button>
 <div id="order">
 <div><div class="names" role="group" aria-label="Choose a coffee"><button type="button" aria-pressed="true" data-ar='فولكانو'>Volcano</button><button type="button" aria-pressed="false" data-ar='ديكاف'>Decaf</button></div>
 <p data-ar='حبوب بن كاملة في كيس أسود.'>Whole beans in a plain black bag.</p>
@@ -190,10 +190,8 @@ const tallQ=matchMedia('(max-aspect-ratio:3/4)'),phone=matchMedia('(max-width:76
 let held=false,seen=true,P=0,goal=0,G=null,raf=0,side=0,sideNow=0,mx=0,my=0,mxn=0,myn=0;
 
 /* Video: the sharp photo paints first, the film is fetched after the page is up. */
-/* Set to true once wide/tall .webm and .mp4 files are added beside this page. */
-const clip=false;
-const start=()=>{if(!clip)return;if(!v.childElementCount)for(const t of['webm','mp4']){const s=document.createElement('source');s.src=(tallQ.matches?'tall.':'wide.')+t;s.type='video/'+t;v.append(s)}v.play().catch(()=>{})};
-const icon=()=>{$('play').hidden=!clip;$('ic').setAttribute('d',v.paused?'M6 3l11 7-11 7z':'M6 3v14M14 3v14');$('play').setAttribute('aria-label',v.paused?'Play video':'Pause video')};
+const start=()=>{if(!v.childElementCount)for(const t of['webm','mp4']){const s=document.createElement('source');s.src=(tallQ.matches?'tall.':'wide.')+t;s.type='video/'+t;v.append(s)}v.play().catch(()=>{})};
+const icon=()=>{$('ic').setAttribute('d',v.paused?'M6 3l11 7-11 7z':'M6 3v14M14 3v14');$('play').setAttribute('aria-label',v.paused?'Play video':'Pause video')};
 v.onplaying=()=>{v.classList.add('on');icon()};v.onpause=icon;
 $('play').onclick=()=>{held=!v.paused;held?v.pause():start()};
 
