@@ -1,6 +1,6 @@
-# Al Tajhiz sample website
+# Volcano Roastery sample website
 
-This is a sample of the Al Tajhiz website, in English and Arabic. The drawings and the logo are samples too, and they'll be replaced later. Origin, size and price are blank until we have the real ones.
+This is a sample of the Volcano Roastery website, in English and Arabic. The drawings are samples too, and they'll be replaced later. Origin, size and price are blank until we have the real ones.
 
 To see it, download the files and run the site on your own computer. On this page, click the green **Code** button, then **Download ZIP**, and follow the steps for your computer.
 
